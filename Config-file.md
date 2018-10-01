@@ -23,7 +23,7 @@ return $rootstrap_settings;
 
 ```
 
-Is using json you would load the config like so:
+If using json you would load the config like so:
 
 ```
 $json = file_get_contents($json_path);
