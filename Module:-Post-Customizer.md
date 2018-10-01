@@ -2,7 +2,7 @@ The Post Customizer module allows you to override customizer setting values on a
 
 This allows a single post to override the global styles set in the customizer.
 
-To add a supported post types:
+To add a supported post type:
 
 ```
 Rootstrap\Modules\Post_Customizer\add_post_type_support('page');
