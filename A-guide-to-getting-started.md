@@ -20,7 +20,7 @@ For more detailed information on this, read [Loading package resources](https://
 
 A config file can be read into Rootstrap to set customizer preview devices and customizer control defaults. 
 
-To learn more and see examples of a config file, see [Create a config file}(https://github.com/skyshab/rootstrap/wiki/Create-a-config-file)
+To learn more and see examples of a config file, see [Create a config file](https://github.com/skyshab/rootstrap/wiki/Create-a-config-file)
 
 ## Using the Rootstrap tools in your project
 
