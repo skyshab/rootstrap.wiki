@@ -89,4 +89,16 @@ add_screen( 'my-custom-screen', [
 ```
 Screens only accept a 'min' and 'max' value, and have no icons associated with them. 
 
+
+To get a registered screen:
+
+```
+use function Rootstrap\Modules\Screens\get_screen;
+
+$my_screen = get_screen('my-custom-screen');
+$screen_min = $my_screen->min();
+$screen_max = $my_screen->max();
+
+```
+
 Screens are most often used when generating styles. See the Styles Module page for more information on use. 
