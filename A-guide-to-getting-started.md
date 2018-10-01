@@ -14,13 +14,13 @@ composer require skyshab/rootstrap
 
 By default the scripts and styles required for Rootstrap functionality in the customizer are not loaded. You can include them with your project build tools, or define the uri to the Rootstrap resources directory and they will be loaded automatically.
 
-For more detailed information on this, see [https://github.com/skyshab/rootstrap/wiki/Loading-package-resources](https://github.com/skyshab/rootstrap/wiki/Loading-package-resources)
+For more detailed information on this, read [Loading package resources](https://github.com/skyshab/rootstrap/wiki/Loading-package-resources)
 
 ## Create and Load a Rootstrap config file
 
 A config file can be read into Rootstrap to set customizer preview devices and customizer control defaults. 
 
-To learn more and see examples of a config file, see [https://github.com/skyshab/rootstrap/wiki/Create-a-config-file](https://github.com/skyshab/rootstrap/wiki/Create-a-config-file)
+To learn more and see examples of a config file, see [Create a config file}(https://github.com/skyshab/rootstrap/wiki/Create-a-config-file)
 
 ## Using the Rootstrap tools in your project
 
