@@ -1,4 +1,4 @@
-  In the WordPress customizer, there are three device buttons for the Customize Preview, 
+  In the WordPress customizer, there are three device buttons for the Customize Preview: 
   mobile, tablet and desktop. The screens module lets you easily register new devices to 
   the Customizer Control bar, and set the minimum and maximum screen widths for each device. 
 
