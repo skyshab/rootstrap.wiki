@@ -19,6 +19,7 @@ $rootstrap_settings['devices'] = [
     // device data here
 ];
 // etc
+
 return $rootstrap_settings;
 
 ```
