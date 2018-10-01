@@ -15,26 +15,10 @@ Here is an idea of what that file would look like:
 ```
 $rootstrap_settings = [];
 
-    $rootstrap_devices = [
-       'mobile' = [
-            'min' => '',
-            'max' => '767px',
-            'icon' => '"\\f470"'
-        ],
-        'tablet' = [
-            'min' => '768px',
-            'max' => '980px',
-            'icon' => '"\\f471"'
-        ],
-        'desktop' = [
-            'min' => '980px',
-            'max' => '',
-            'icon' => '"\\f472"'
-        ]
-    ];
-
-    $rootstrap_settings['devices'] = $rootstrap_devices;
-
+$rootstrap_settings['devices'] = [
+    // device data here
+];
+// etc
 return $rootstrap_settings;
 
 ```
