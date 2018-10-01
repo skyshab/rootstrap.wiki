@@ -7,33 +7,33 @@ To create a new tab group:
 ```
 /* Define our sections and controls */
 
-$manager->add_section( 'my_section', array(
+$wp_customize->add_section( 'my_section', array(
     'title' => esc_html__( 'My Section', 'theme' ),
     'panel' => 'my_panel'
 ));
 
-    $manager->add_setting( 'my_section_setting', array(
+    $wp_customize->add_setting( 'my_section_setting', array(
         'sanitize_callback' => 'sanitize_text_field',
         'transport' => 'postMessage',
     ));
 
-    $manager->add_control( 'my_section_setting', array(
+    $wp_customize->add_control( 'my_section_setting', array(
         'label' => esc_html__( 'My Setting Label', 'theme' ),
         'section' => 'my_section',
         'type' => 'text',
     ));
 
-$manager->add_section( 'my_other_section', array(
+$wp_customize->add_section( 'my_other_section', array(
     'title' => esc_html__( 'My Other Section', 'theme' ),
     'panel' => 'my_panel'
 ));
 
-    $manager->add_setting( 'my_other_section_setting', array(
+    $wp_customize->add_setting( 'my_other_section_setting', array(
         'sanitize_callback' => 'sanitize_text_field',
         'transport' => 'postMessage',
     ));
 
-    $manager->add_control( 'my_other_section_setting', array(
+    $wp_customize->add_control( 'my_other_section_setting', array(
         'label' => esc_html__( 'My Other Setting Label', 'theme' ),
         'section' => 'my_other_section',
         'type' => 'text',
@@ -41,9 +41,9 @@ $manager->add_section( 'my_other_section', array(
 
 /* Create the tabs */
 
-tabs( $manager, [
+tabs( $wp_customize, [
     'title' => esc_html__( 'My Tabs Title', 'taproot' ),
-    'panel' => 'general_settings',
+    'panel' => 'my_panel',
     'tabs' => [
         'my_section' => [
             'label' => 'Tab 1',
@@ -63,4 +63,17 @@ The 'title' value will show at the top of the customizer panel for all tabs. If 
 
 The tabs 'label' is the text that displays inside the tab. There's limited space for tabs, so keep this brief.
 
-The 'device' assigned will activate the device preview when the tab is clicked to open. This is optional.
+The 'device' assigned will activate the device preview when the tab is clicked to open. This is optional. If not defining a device, you can pass in the label value instead of an array, like so:
+
+```
+tabs( $wp_customize, [
+    'title' => esc_html__( 'My Tabs Title', 'taproot' ),
+    'panel' => 'my_panel',
+    'tabs' => [
+        'my_section' => 'Tab 1',
+        'my_other_section' => 'Tab 2'
+    ],
+]);
+
+```
+
