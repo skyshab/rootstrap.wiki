@@ -10,7 +10,7 @@ If you do go that route, you will also need to add the following when you enqueu
 
 ```
 use function Rootstrap\Modules\Screens\get_devices_array;
-wp_localize_script( 'your-customize-control-script', 'rootstrapDevices', get_devices_array() );
+wp_localize_script( 'your-customize-control-script', 'rootstrapData', get_devices_array() );
 ```     
 
 
