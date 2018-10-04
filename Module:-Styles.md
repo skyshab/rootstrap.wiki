@@ -53,3 +53,26 @@ $my_styles = $styles->get('my-styles');
 echo $my_styles;
 
 ```
+
+
+***
+
+Rootstrap also includes javascript APIs which can be accessed in your customizer controls and customizer preview scripts. 
+
+The javascript styles API is very similar to the PHP version. 
+
+```
+   wp.customize( 'my_setting_id', function( value ) {
+    value.bind( function( to ) {
+        rootstrap.style({
+            id: 'my_setting_id',
+            screen: 'laptop-and-up',
+            selector: '.my-selector',
+            styles:  {
+                color : to,
+                font-weight : 'bold'
+            }
+        });
+    });
+
+```
