@@ -75,6 +75,7 @@ Screens represent all possible combinations of devices. For example, if you had 
 * desktop
 * mobile-tablet
 * tablet-and-up
+* tablet-and-under
 
 To add a custom screen:
 
