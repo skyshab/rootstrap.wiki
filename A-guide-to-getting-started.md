@@ -28,6 +28,7 @@ Most of the tools Rootstrap provides are implemented either when creating your c
 
 To see what functionality is available, see the wiki pages for each module.
 
+* [Module: Devices](https://github.com/skyshab/rootstrap/wiki/Module:-Devices)
 * [Module: Screens](https://github.com/skyshab/rootstrap/wiki/Module:-Screens)
 * [Module: Styles](https://github.com/skyshab/rootstrap/wiki/Module:-Styles)
 * [Module: Tabs](https://github.com/skyshab/rootstrap/wiki/Module:-Tabs)
