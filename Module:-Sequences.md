@@ -65,8 +65,8 @@ sequence( $wp_customize, [
 	'my_final_section' => [ 'hide' => true, 'device' => 'mobile' ]		
     ],
     'reverse' => false,
-    'previous' => "PREV",
-    'next' => "NEXT"
+    'previous' => __("PREV", 'my_theme'),
+    'next' => __("NEXT", 'my_theme')
 ]);	
 
 ```
