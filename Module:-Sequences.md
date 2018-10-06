@@ -74,7 +74,7 @@ The key for each section in the sections array is the section id that you want t
 
 The 'hide' value is a boolean that determines if the section is visible in the panel.
 
-If a 'device' is assigned, it will be activated in the device preview when the section is opened. This is optional.
+If a 'device' is assigned, it will be activated in the device preview when the section is opened. This is optional. Sequence sections that are bound to a device will show the device icon in the title section of the customizer control panel. 
 
 By default, the navigation is oriented such that the "next" navigation is on the right and the "previous" on the left. This order can be reversed by defining "reverse" as true.
 
