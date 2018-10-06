@@ -35,3 +35,5 @@ To see what functionality is available, see the wiki pages for each module.
 * [Module: Sequences](https://github.com/skyshab/rootstrap/wiki/Module:-Sequences)
 * [Module: Customize-Defaults](https://github.com/skyshab/rootstrap/wiki/Module:-Customize-Defaults)
 * [Module: Post-Customizer](https://github.com/skyshab/rootstrap/wiki/Module:-Post-Customizer)
+
+To see a quick screencast of the devices, tabs and section sequences in action: https://youtu.be/htPsjFDnnXQ
