@@ -63,7 +63,9 @@ The 'title' value will show at the top of the customizer panel for all tabs. If 
 
 The tabs 'label' is the text that displays inside the tab. There's limited space for tabs, so keep this brief.
 
-The 'device' assigned will activate the device preview when the tab is clicked to open. This is optional. If not defining a device, you can pass in the label value instead of an array, like so:
+The 'device' assigned will activate the device preview when the tab is clicked to open. This is optional. Tabs that are bound to a device will show the device icon in the title section of the customizer control panel. 
+
+If not defining a device, you can pass in the label value instead of an array, like so:
 
 ```
 tabs( $wp_customize, [
