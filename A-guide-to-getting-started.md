@@ -16,11 +16,11 @@ By default the scripts and styles required for Rootstrap functionality in the cu
 
 For more detailed information on this, read [Loading package resources](https://github.com/skyshab/rootstrap/wiki/Loading-package-resources)
 
-## Create and Load a Rootstrap config file
+## Define Rootstrap config
 
-A config file can be read into Rootstrap to set customizer preview devices and customizer control defaults. 
+Most of the features of Rootstrap are dependent on configuration data used by the modules for devices and customizer defaults. 
 
-To learn more and see examples of a config file, see [Create a config file](https://github.com/skyshab/rootstrap/wiki/Configure-Rootstrap-data)
+To learn more and see examples of configuring Rootstrap see [Create a config file](https://github.com/skyshab/rootstrap/wiki/Configure-Rootstrap-data)
 
 ## Using the Rootstrap tools in your project
 
