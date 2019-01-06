@@ -51,7 +51,6 @@ function my_rootstrap_data_filter( $config ) {
     $config['defaults']['my_custom_setting'] = 'my value';
     return $config;
 }
-
 ```
 
 Configuration data can also be read in from an external file. 
@@ -61,7 +60,6 @@ Here is an example of importing a PHP file that returns the data as an array.
 ```
 $rootstrap_config = include( get_theme_file_path( 'app/rootstrap-config.php' ) );
 Rootstrap\set_config($rootstrap_config);
-
 ```
 
 Here is an idea of what that file would look like:
@@ -75,7 +73,6 @@ $rootstrap_settings['devices'] = [
 // etc
 
 return $rootstrap_settings;
-
 ```
 
 If using a json file you would load the config like so:
