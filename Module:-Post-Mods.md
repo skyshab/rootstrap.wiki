@@ -15,3 +15,5 @@ To remove a supported post type:
 Rootstrap\Modules\Post_Customizer\remove_post_type_support('post');
 
 ```
+
+The post mods should be stored in key/value pairs within the "rootstrap-post-mods" post meta item for the post. 
