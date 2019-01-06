@@ -121,9 +121,9 @@ Outputting a CSS variable:
    wp.customize( 'my_setting_id', function( value ) {
     value.bind( function( to ) {
         rootstrap.var({
-            'name' => 'my-setting-var',
-            'value' => get_theme_mod( 'my_setting_id' ),
-            'screen' => 'tablet-and-up',
+            name: 'my-var-name',
+            value: to,
+            screen: 'default'
         });
     });
 
