@@ -38,10 +38,33 @@ $styles->add([
 
 ```
 
+CSS Variables are also supported. The config is similar to $styles->add() but instead uses $styles->var()
+
+
+```
+$styles->var([
+    'name' => 'my-var-name',
+    'value' => get_theme_mod( 'my_setting_name' ),
+    'screen' => 'desktop'
+]);
+```
+
+By default, vars will be rendered in the :root element. However, you can also add a selector for the variable to be wrapped in, thereby providing a more specific context for the variable value. 
+
+```
+$styles->var([
+    'selector' => '.main',
+    'name' => 'my-var-name',
+    'value' => get_theme_mod( 'my_other_setting_name' ),
+    'screen' => 'desktop'
+]);
+```
+
+
 When you're ready to render the styles out:
 
 ```
-$styles->print( 'my-styleblock-id' );
+echo $styles->get_styleblock( 'my-styleblock-id' );
 
 ```
 If you pass in an id, the styles will be wrapped in a `<style></style>` element with the id provided assigned to it. 
@@ -49,9 +72,22 @@ If you pass in an id, the styles will be wrapped in a `<style></style>` element 
 To retrieve the styles as a string:
 
 ```
-$my_styles = $styles->get('my-styles');
+$my_styles = $styles->get_styles('my-styles');
 echo $my_styles;
 
+```
+
+There is also a "get_customize_preview" method for outputting the styles within the context of the customizer preview. The difference here is that the styles are segregated by screen when being output in the head. There are also "placeholders" for each screen added that are used to render customizer control styles in the correct order in the cascade, avoiding specificity issues. 
+
+This method would generally be implemented in the same callback that renders public customizer styles, but using a conditional to determine if we are in the customize preview. 
+
+```
+if( is_customize_preview() ) {
+    return $styles->get_customize_preview();
+}
+else {
+    return $styles->get_styleblock( 'my-customizer-styles' );
+}
 ```
 
 
@@ -61,17 +97,33 @@ Rootstrap also includes javascript APIs which can be accessed in your customizer
 
 The javascript styles API is very similar to the PHP version. 
 
+
+Outputting a style:
+
 ```
    wp.customize( 'my_setting_id', function( value ) {
     value.bind( function( to ) {
         rootstrap.style({
             id: 'my_setting_id',
-            screen: 'laptop-and-up',
+            screen: 'tablet-and-up',
             selector: '.my-selector',
             styles:  {
                 color : to,
-                font-weight : 'bold'
             }
+        });
+    });
+
+```
+
+Outputting a CSS variable:
+
+```
+   wp.customize( 'my_setting_id', function( value ) {
+    value.bind( function( to ) {
+        rootstrap.var({
+            'name' => 'my-setting-var',
+            'value' => get_theme_mod( 'my_setting_id' ),
+            'screen' => 'tablet-and-up',
         });
     });
 
