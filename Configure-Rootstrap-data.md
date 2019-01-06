@@ -10,30 +10,18 @@ Here is an example of setting the devices config:
 
  $rootstrap_devices['mobile'] = array(
      'min' => '',
-     'max' => '480px',
-     'icon' => '"\\f470"'
- );
-
- $rootstrap_devices['mobile-landscape'] = array(
-     'min' => '481px',
-     'max' => '767px',
+     'max' => '768px',
      'icon' => '"\\f470"'
  );
 
  $rootstrap_devices['tablet'] = array(
-     'min' => '768px',
-     'max' => '980px',
+     'min' => '769px',
+     'max' => '1024px',
      'icon' => '"\\f471"'
  );
 
- $rootstrap_devices['laptop'] = array(
-     'min' => '981px',
-     'max' => '1199px',
-     'icon' => '"\\f547"'
- );
-
  $rootstrap_devices['desktop'] = array(
-     'min' => '1200px',
+     'min' => '1025px',
      'max' => '',
      'icon' => '"\\f472"'
  );
@@ -41,8 +29,8 @@ Here is an example of setting the devices config:
 Rootstrap\set_config( 'devices', $rootstrap_devices );
 
 ```
+And another example, this time setting the customizer defaults:
 
-And another example of setting the customizer defaults config:
 ```
 /* Define Customize Defaults */
 $rootstrap_defaults = [
@@ -53,7 +41,6 @@ $rootstrap_defaults = [
 ];
 
 Rootstrap\set_config( 'defaults', $rootstrap_defaults );
-
 ```
 
 The configuration data has a filter available, so individual components or the entire config can be overridden from a plugin or child theme. To modify this data after setup, do something like this:
