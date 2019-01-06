@@ -49,7 +49,6 @@ However, if a boolean is passed in, it will be used as the "render" switch inste
 
 ```
 $value = get_theme_mod('my-setting-id', true );
-
 ```
 So, in the above example, if we have registered a default of '1em' for the customizer setting 'my-setting-id', and the value has been saved as '1em' or there is no value set yet, it will still return "1em". 
 
