@@ -1,4 +1,4 @@
-Much of the functionality of Rootstrap depends on configuration data that is passed in during setup. This currently includes device definitions, which are used by the devices, screens, styles, tabs, and sequence modules, and customizer defaults. 
+Much of the functionality of Rootstrap depends on configuration data. This data can be passed in when creating the Rootstrap object, or can be defined by interacting with the object within your application after it's been instantiated. This includes device definitions, which are used by the devices, screens, styles, tabs, and sequence modules, and customizer defaults. 
 
 Each of these configs can be set independently, or an all in one configuration array can be passed in. 
 
