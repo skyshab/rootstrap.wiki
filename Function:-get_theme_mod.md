@@ -2,23 +2,26 @@ Rootstrap includes a custom version of the "get_theme_mod" function. The default
 
 Our version of get_theme_mod contains three filters. 
 
-The first can be used to override the value, no matter what the stored value or fallback is. This filter is used by the "Post Mod" module to override the style overrides rendered on single post types that post mod support has been enabled for. 
+The first can be used to override the value, no matter what the stored value or fallback is. This filter is used by the "Post Mod" module to override the styles rendered on single post types that have post mod support. 
 
-The filter for this, replacing {$id} with the customizer setting id: 
+The filter for this, replacing {$id} with the customizer setting id:
+ 
 "rootstrap/mods/{$id}/value"
 
 
 The next filter can be used to override the fallback value for when there is not a value saved for the customizer setting. This filter is used by the "Customizer Defaults" module to add our registered defaults as fallbacks for the settings when the values are being rendered. 
 
-The filter for this, replacing {$id} with the customizer setting id: 
+The filter for this, replacing {$id} with the customizer setting id:
+
 "rootstrap/mods/{$id}/default"
 
 The final filter is for a boolean that determines whether the value should be rendered if it matches the registered default. This is useful when your default styles are included in your main CSS file, and there's no need to render them since they are already defined. On the flip side, if you change the default from a child theme, you can opt to render the default styles anyway. This allows the child theme to redefine the defaults without having to add the modified default CSS in its stylesheet. By default, our function will not render the value if it is set as the default. 
 
 The filter for this, replacing {$id} with the customizer setting id: 
+
 "rootstrap/mods/{$id}/render"
 
-Using the function. 
+## Using the function
 
 To use the custom get_theme_mod function, you can either import it at the top of your file like so:
 
