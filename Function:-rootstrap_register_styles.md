@@ -9,7 +9,7 @@ The theme_mod containing the generated styles is deleted whenever saving modific
 The function takes the same parameters as wp_enqueue_style and wp_register_style, and likewise should be added within a "wp_enqueue_scripts" action. We're also assuming there's no need to register and enqueue the styles separately here, and are handling both. 
 
 ```
-add_filter( 'wp_enqueue_scripts', function(){
+add_action( 'wp_enqueue_scripts', function(){
 
     // register styles as you would with wp_enqueue_styles
     rootstrap_register_styles( $handle, $src, $deps, $ver );
