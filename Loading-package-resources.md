@@ -1,6 +1,16 @@
 There are a few javascript and css files needed for rootstrap in the customizer interface. There are two options for doing this. 
 
-By default, the scripts and styles aren't loaded. If you would like to include these in with the rest of your theme resources, you will need to add the following scripts and styles, located in the 'resources' directory inside the package, to your build scripts. 
+By default, the scripts and styles aren't loaded. To load the files automatically, you can set the resources uri using a filter;
+
+```
+add_action( 'init', function(){
+    add_filter( 'rootstrap/resources/location', function(){
+        return get_template_directory_uri() . '/vendor/skyshab/rootstrap/resources';
+    });
+});
+```
+
+If you would rather include these in with the rest of your theme resources, you will need to add the following scripts and styles, located in the 'resources' directory inside the package, to your build scripts. 
 
 1) customize-control.js 
 2) customize-preview.js
@@ -12,11 +22,5 @@ If you do go that route, you will also need to add the following when you enqueu
 use function Rootstrap\Modules\Screens\get_devices_array;
 wp_localize_script( 'your-customize-control-script', 'rootstrapData', get_devices_array() );
 ```     
+These resources are all loaded in the context of the customizer, so there's probably little to be gained by manually including the resources this way. 
 
-
-To load the files automatically, you can set the resources uri on the main rootstrap object. This can be done with the Rootstrap\set_resources_uri() function. This function accepts the uri to the resources directory in the rootstrap package as a parameter. 
-
-```
-$rootstrap_resources = get_template_directory_uri() . '/vendor/skyshab/rootstrap/resources';
-Rootstrap\set_resources_uri( $rootstrap_resources );
-```
