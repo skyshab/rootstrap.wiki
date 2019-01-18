@@ -1,84 +1,64 @@
-Much of the functionality of Rootstrap depends on configuration data. This data can be passed in when creating the Rootstrap object, or can be defined by interacting with the object within your application after it's been instantiated. This includes device definitions, which are used by the devices, screens, styles, tabs, and sequence modules, and customizer defaults. 
+Much of the functionality of Rootstrap depends on configuration data that is defined via hooks and filters. 
 
-Each of these configs can be set independently, or an all in one configuration array can be passed in. 
-
-Here is an example of setting the devices config:
+At the bare minimum, you need to provide the location of the Rootstrap resources directory within your app so the javascript files can be enqueued. You can add this using the 'rootstrap/resources/location' filter. 
 
 ```
-/* Define devices */
- $rootstrap_devices = array();
+add_action( 'init', function(){
+    add_filter( 'rootstrap/resources/location', function(){
+        return get_template_directory_uri() . '/vendor/skyshab/rootstrap/resources';
+    });
+});
+```
 
- $rootstrap_devices['mobile'] = array(
-     'min' => '',
-     'max' => '768px',
-     'icon' => '"\\f470"'
- );
+Hooks and filters are also available for providing registration data to the various modules within Rootstrap, such as devices, screens, and customizer defaults. 
 
- $rootstrap_devices['tablet'] = array(
-     'min' => '769px',
-     'max' => '1024px',
-     'icon' => '"\\f471"'
- );
 
- $rootstrap_devices['desktop'] = array(
-     'min' => '1025px',
-     'max' => '',
-     'icon' => '"\\f472"'
- );
+Here is an example of setting the devices config with the 'rootstrap/register/devices' action: 
 
-Rootstrap\set_config( 'devices', $rootstrap_devices );
+```
+add_action( 'rootstrap/register/devices', 'add_my_devices' );
+
+function add_my_devices() {
+
+    $devices = [];
+
+    $devices['mobile'] = [
+        'min' => '',
+        'max' => '767px',
+        'icon' => '"\\f470"',
+        'preview_width' => '375px',
+        'preview_height' => '677px'
+    ];
+
+    $devices['tablet'] = [
+        'min' => '768px',
+        'max' => '1024px',
+        'icon' => '"\\f471"',
+        'preview_width' => '768px',
+        'preview_height' => '100%'
+    ];
+
+    $devices['desktop'] = [
+        'min' => '1025px',
+        'max' => '',
+        'icon' => '"\\f472"',
+        'preview_width' => '100%',
+        'preview_height' => '100%'
+    ];
+
+    return $devices;
+}
 
 ```
 And another example, this time setting the customizer defaults:
 
 ```
-/* Define Customize Defaults */
-$rootstrap_defaults = [
-    "background_color" => "#f06a2e",
-    "font_color" => "#00000",
-    "link_color" => "blue",
-    "link_color_hover" => "green"
-];
+add_action( 'rootstrap/register/defaults', 'add_my_defaults' );
 
-Rootstrap\set_config( 'defaults', $rootstrap_defaults );
-```
-
-The configuration data has a filter available, so individual components or the entire config can be overridden from a plugin or child theme. To modify this data after setup, do something like this:
-
-```
-add_filter('rootstrap/config', 'my_rootstrap_data_filter' );
-function my_rootstrap_data_filter( $config ) {
-    $config['defaults']['my_custom_setting'] = 'my value';
-    return $config;
+// $defaults object is available
+function add_my_defaults( $defaults ) {
+    $defaults->add( 'my_customizer_setting', '16px' );
+    $defaults->add( 'my_other_setting', '#bada55' );
 }
 ```
 
-Configuration data can also be read in from an external file. 
-
-Here is an example of importing a PHP file that returns the data as an array. 
-
-```
-$rootstrap_config = include( get_theme_file_path( 'app/rootstrap-config.php' ) );
-Rootstrap\set_config($rootstrap_config);
-```
-
-Here is an idea of what that file would look like:
-
-```
-$rootstrap_settings = [];
-
-$rootstrap_settings['devices'] = [
-    // device data here
-];
-// etc
-
-return $rootstrap_settings;
-```
-
-If using a json file you would load the config like so:
-
-```
-$json = file_get_contents($json_path);
-$rootstrap_config = json_decode($json);
-Rootstrap\set_config($rootstrap_config);
-```
