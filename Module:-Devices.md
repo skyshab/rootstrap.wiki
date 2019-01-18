@@ -41,4 +41,4 @@ function add_my_devices( $devices ) {
 The above example shows the default devices that are added when instantiating Rootstrap. To modify the settings of any of the defaults, remove the device and then add your own version using the same name. 
 
 Registered Devices will also be used to generate Screens for adding styles to.
-See `https://github.com/skyshab/rootstrap/wiki/Module:-Screens`
+See [https://github.com/skyshab/rootstrap/wiki/Module:-Screens](https://github.com/skyshab/rootstrap/wiki/Module:-Screens)
