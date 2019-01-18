@@ -101,12 +101,12 @@ add_action( 'wp_enqueue_scripts', function() {
 
 Within the 'rootstrap_register_styles' function is a filter for passing in a Styles object. 
 
-You would create and add your styles like so:
+A basic example of creating styles and attaching them to the theme styles. 
 
 ```
-add_filter( 'rootstrap/styles/public', function(){
+add_filter( 'rootstrap/styles/public', function( $styles ){
 
-    $styles = new Styles();
+    $styles = ($styles) ? $styles : new Styles();
 
     $styles->add([
         'selector' => '.my-selector',
