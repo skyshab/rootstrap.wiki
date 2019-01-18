@@ -1,6 +1,7 @@
 Styles for customizer settings can be created cleanly within PHP, organized by screen, 
 and stored in a variable or echoed out when needed. Each style can be associated with a Screen, 
-and all styles of each screen will be output together in a single media query. 
+and all styles of each screen will be output together in a single media query. There is also
+functionality for caching the styles generated from customizer settings on the front end. 
 
 To create a new style object:
 
@@ -90,6 +91,40 @@ else {
 }
 ```
 
+The above would be the manual way to implement the styles on the site. There is also a function available for registering the theme stylesheet and attaching the generated styles to it. Registering the styles this way allows a cached version of the generated styles to be used on the front end of the site, avoiding recalculating them on every page load. It will also handle loading the correct styles when in customize preview. 
+
+```
+add_action( 'wp_enqueue_scripts', function() {
+    rootstrap_register_styles( 'my-theme-styles', 'my/css/styles.css', null, null );
+});
+```
+
+Within the 'rootstrap_register_styles' function is a filter for passing in a Styles object. 
+
+You would create and add your styles like so:
+
+```
+add_filter( 'rootstrap/styles/public', function(){
+
+    $styles = new Styles();
+
+    $styles->add([
+        'selector' => '.my-selector',
+        'styles' => [ 'color' => get_theme_mod( 'my-custom-setting' ) ]
+    ]);
+
+    return $styles;
+});
+```
+***
+
+## More about caching
+
+When utilizing the rootstrap_register_styles() function, the generated styles will be cached on the first page load. This cache of generated styles is stored in its own theme_mod. 
+
+When saving any changes in the customizer, this theme_mod value is deleted. 
+
+When the site loads, it will check if this value is set or not. If so, it will use the saved styles rather than regenerating them. If not, it will regenerate the styles and set the value, caching the styles for subsequent loads. 
 
 ***
 
