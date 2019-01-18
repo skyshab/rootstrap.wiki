@@ -6,20 +6,20 @@ The first can be used to override the value, no matter what the stored value or 
 
 The filter for this, replacing {$id} with the customizer setting id:
  
-`'rootstrap/mods/{$id}/value'`
+`"rootstrap/mods/{$id}/value"`
 
 
 The next filter can be used to override the fallback value for when there is not a value saved for the customizer setting. This filter is used by the "Customizer Defaults" module to add our registered defaults as fallbacks for the settings when the values are being rendered. 
 
 The filter for this, replacing {$id} with the customizer setting id:
 
-`'rootstrap/mods/{$id}/default'`
+`"rootstrap/mods/{$id}/default"`
 
 The final filter is for a boolean that determines whether the value should be rendered if it matches the registered default. This is useful when your default styles are included in your main CSS file, and there's no need to render them since they are already defined. On the flip side, if you change the default from a child theme, you can opt to render the default styles anyway. This allows the child theme to redefine the defaults without having to add the modified default CSS in its stylesheet. By default, our function will not render the value if it is set as the default. 
 
 The filter for this, replacing {$id} with the customizer setting id: 
 
-`'rootstrap/mods/{$id}/render'`
+`"rootstrap/mods/{$id}/render"`
 
 ## Using the function
 
