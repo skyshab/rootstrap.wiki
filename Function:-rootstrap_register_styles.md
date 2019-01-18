@@ -6,10 +6,15 @@ Otherwise, the function will check for cached styles stored as a theme_mod value
 
 The theme_mod containing the generated styles is deleted whenever saving modifications made in the Customizer. On the next page load, they are regenerated. 
 
+The function takes the same parameters as wp_enqueue_style and wp_register_style, and likewise should be added within a "wp_enqueue_scripts" action. We're also assuming there's no need to register and enqueue the styles separately here, and are handling both. 
 
-The function takes the same parameters as wp_enqueue_style and wp_register_style. We're assuming there's no need to register and enqueue the styles separately here. 
+```
+add_filter( 'wp_enqueue_scripts', function(){
 
-`rootstrap_register_styles( $handle, $src = '', $deps = [], $ver = false  ) {}`
+    // register styles as you would with wp_enqueue_styles
+    rootstrap_register_styles( $handle, $src, $deps, $ver );
+});
+```
 
 Within the function is a filter for passing in a Rootstrap Style object, 'rootstrap/styles/public'. 
 
@@ -28,4 +33,4 @@ add_filter( 'rootstrap/styles/public', function( $styles ){
     return $styles;
 });
 ```
-For more information on using the Styles class, see [https://github.com/skyshab/rootstrap/wiki/Module:-Styles](https://github.com/skyshab/rootstrap/wiki/Module:-Styles)
+For more information on implementing the Styles class, see [https://github.com/skyshab/rootstrap/wiki/Module:-Styles](https://github.com/skyshab/rootstrap/wiki/Module:-Styles)
