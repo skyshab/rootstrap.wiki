@@ -10,55 +10,5 @@ add_action( 'init', function(){
 });
 ```
 
-Hooks and filters are also available for providing registration data to the various modules within Rootstrap, such as devices, screens, and customizer defaults. 
-
-
-Here is an example of setting the devices config with the 'rootstrap/register/devices' action: 
-
-```
-add_action( 'rootstrap/register/devices', 'add_my_devices' );
-
-function add_my_devices() {
-
-    $devices = [];
-
-    $devices['mobile'] = [
-        'min' => '',
-        'max' => '767px',
-        'icon' => '"\\f470"',
-        'preview_width' => '375px',
-        'preview_height' => '677px'
-    ];
-
-    $devices['tablet'] = [
-        'min' => '768px',
-        'max' => '1024px',
-        'icon' => '"\\f471"',
-        'preview_width' => '768px',
-        'preview_height' => '100%'
-    ];
-
-    $devices['desktop'] = [
-        'min' => '1025px',
-        'max' => '',
-        'icon' => '"\\f472"',
-        'preview_width' => '100%',
-        'preview_height' => '100%'
-    ];
-
-    return $devices;
-}
-
-```
-And another example, this time setting the customizer defaults:
-
-```
-add_action( 'rootstrap/register/defaults', 'add_my_defaults' );
-
-// $defaults object is available
-function add_my_defaults( $defaults ) {
-    $defaults->add( 'my_customizer_setting', '16px' );
-    $defaults->add( 'my_other_setting', '#bada55' );
-}
-```
+Hooks and filters are also available for providing registration data to the various modules within Rootstrap, such as devices, screens, and customizer defaults. See the individual wiki pages for each module for more information
 
