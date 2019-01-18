@@ -118,7 +118,7 @@ add_filter( 'rootstrap/styles/public', function(){
 ```
 ***
 
-## More about caching
+### More about caching
 
 When utilizing the rootstrap_register_styles() function, the generated styles will be cached on the first page load. This cache of generated styles is stored in its own theme_mod. 
 
