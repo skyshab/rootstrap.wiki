@@ -35,20 +35,22 @@ Or just add the namespace when calling the function:
 $value = Rootstrap\get_theme_mod('my-setting-id');
 ```
 
-While our custom function can actually take three parameters, it is implemented much like the original. 
+Our custom function is called much like the original, but with an additional parameter.  
 
 The first parameter is the customizer setting id. 
 
-If you pass in a string for the second parameter, it will be used as the fallback if no value is saved for the setting. 
+The second parameter is the fallback to use if no value is saved for the setting. If a default is being set elsewhere using the available hook, you can pass in null for this parameter if necessary. 
+
+The third and final parameter is the "render when default" flag. This is a boolean value that determines whether the value should be output if it matches the registered default for the setting. 
+
+So, this example would render the value even when matching the registered default. 
+
+```
+$value = get_theme_mod( 'my-setting-id', null, true );
+```
+
+The "render when default" flag is false by default. However, if you pass in a fallback directly in the function, it will assume you want to render the value. The 'render' filter is applied after this, so this can still be altered before actually rendering. This makes the function behave more like the original, and not require an additional parameter in these cases. 
 
 ```
 $value = get_theme_mod('my-setting-id', 'my fallback value' );
 ```
-
-However, if a boolean is passed in, it will be used as the "render" switch instead. This allows you to decide whether to render the value when it is the default right when calling the function. 
-
-```
-$value = get_theme_mod('my-setting-id', true );
-```
-So, in the above example, if we have registered a default of '1em' for the customizer setting 'my-setting-id', and the value has been saved as '1em' or there is no value set yet, it will still return "1em". 
-
