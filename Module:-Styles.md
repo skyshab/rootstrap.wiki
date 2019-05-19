@@ -8,7 +8,7 @@ functionality for caching the styles generated from customizer settings on the f
 To create a new style object:
 
 ```
-use Rootstrap\Modules\Styles\Styles;
+use Rootstrap\Styles\Styles;
 
 $styles = new Styles();
 
