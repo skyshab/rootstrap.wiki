@@ -1,4 +1,4 @@
-# Additional Extensions
+## Additional Extensions
 
 [Rootstrap Customize](https://github.com/skyshab/rootstrap-customize)
 
