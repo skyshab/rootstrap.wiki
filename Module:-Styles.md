@@ -97,6 +97,8 @@ else {
 The above would be the manual way to implement the styles on the site. There is also a function available for registering the theme stylesheet and attaching the generated styles to it. Registering the styles this way allows a cached version of the generated styles to be used on the front end of the site, avoiding recalculating them on every page load. It will also handle loading the correct styles when in customize preview. 
 
 ```
+use Rootstrap\Styles\register as rootstrap_register_styles;
+
 add_action( 'wp_enqueue_scripts', function() {
     rootstrap_register_styles( 'my-theme-styles', 'my/css/styles.css', null, null );
 });
