@@ -1,3 +1,5 @@
-ok....
+# Additional Rootstrap Extensions
 
-What is this all about?
+[Rootstrap Customize](https://github.com/skyshab/rootstrap-customize)
+
+[Rootstrap Customize Defaults](https://github.com/skyshab/rootstrap-customize-defaults)
