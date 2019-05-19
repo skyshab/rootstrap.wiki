@@ -37,3 +37,11 @@ Read more about using and configuring Rootstrap's core modules:
 * [Module: Devices](https://github.com/skyshab/rootstrap/wiki/Module:-Devices)
 * [Module: Screens](https://github.com/skyshab/rootstrap/wiki/Module:-Screens)
 * [Module: Styles](https://github.com/skyshab/rootstrap/wiki/Module:-Styles)
+
+## Additional extensions
+
+There are also additional packages for Rootstrap to extend the core functionality even more. 
+
+[Rootstrap Customize](https://github.com/skyshab/rootstrap-customize)
+
+[Rootstrap Customize Defaults](https://github.com/skyshab/rootstrap-customize-defaults)
