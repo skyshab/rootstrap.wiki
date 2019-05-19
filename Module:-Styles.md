@@ -3,6 +3,8 @@ and stored in a variable or echoed out when needed. Each style can be associated
 and all styles of each screen will be output together in a single media query. There is also
 functionality for caching the styles generated from customizer settings on the front end. 
 
+## Create Styles object
+
 To create a new style object:
 
 ```
@@ -12,7 +14,7 @@ $styles = new Styles();
 
 ```
 
-Add a style to the object:
+## Add styles
 
 ```
 $styles->add([
@@ -26,7 +28,7 @@ $styles->add([
 
 ```
 
-Attach a style to a specific screen:
+Attach a style to a specific media query:
 
 ```
 $styles->add([
@@ -39,21 +41,21 @@ $styles->add([
 
 ```
 
-CSS Variables are also supported. The config is similar to $styles->add() but instead uses $styles->var()
+CSS Custom Properties are also supported. The config is similar to $styles->add() but instead uses $styles->custom_property()
 
 
 ```
-$styles->var([
+$styles->custom_property([
     'name' => 'my-var-name',
     'value' => get_theme_mod( 'my_setting_name' ),
     'screen' => 'desktop'
 ]);
 ```
 
-By default, vars will be rendered in the :root element. However, you can also add a selector for the variable to be wrapped in, thereby providing a more specific context for the variable value. 
+By default, custom properties will be rendered in the :root element. However, you can also add a selector for the variable to be wrapped in, thereby providing a more specific context for the custom property value. 
 
 ```
-$styles->var([
+$styles->custom_property([
     'selector' => '.main',
     'name' => 'my-var-name',
     'value' => get_theme_mod( 'my_other_setting_name' ),
@@ -61,6 +63,7 @@ $styles->var([
 ]);
 ```
 
+## Render the styles
 
 When you're ready to render the styles out:
 
@@ -118,7 +121,7 @@ add_filter( 'rootstrap/styles/public', function( $styles ){
 ```
 ***
 
-### More about caching
+## Caching
 
 When utilizing the rootstrap_register_styles() function, the generated styles will be cached on the first page load. This cache of generated styles is stored in its own theme_mod. 
 
@@ -127,6 +130,8 @@ When saving any changes in the customizer, this theme_mod value is deleted.
 When the site loads, it will check if this value is set or not. If so, it will use the saved styles rather than regenerating them. If not, it will regenerate the styles and set the value, caching the styles for subsequent loads. 
 
 ***
+
+## Javascript
 
 Rootstrap also includes javascript APIs which can be accessed in your customizer controls and customizer preview scripts. 
 
@@ -150,12 +155,12 @@ Outputting a style:
 
 ```
 
-Outputting a CSS variable:
+Outputting a CSS Custom Property:
 
 ```
    wp.customize( 'my_setting_id', function( value ) {
     value.bind( function( to ) {
-        rootstrap.var({
+        rootstrap.customProperty({
             name: 'my-var-name',
             value: to,
             screen: 'default'
