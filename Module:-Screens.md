@@ -28,4 +28,7 @@ function add_my_screens( $screens ) {
 }
 ```
 
-This screen would then be available along with the others when adding styles or creating tabs and sequences in the customizer control panel. See the respective module pages for more information on using the registered screens in your application. 
+This screen would then be available along with the others when adding customizer styles. 
+
+[Read about Styles](https://github.com/skyshab/rootstrap/wiki/Module:-Styles)
+
