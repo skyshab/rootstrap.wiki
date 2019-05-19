@@ -10,19 +10,23 @@ Use the following command from your command line to install the package.
 composer require skyshab/rootstrap
 ```
 
-## Load Rootstrap resources
+## Using Rootstrap in your project
 
+Somewhere in your theme, you will want to instantiate and boot Rootstrap. This needs to happen at "after_setup_theme" at the latest. 
+
+`
+$rootstrap = new Rootstrap();
+$rootstrap->boot();
+`
 Rootstrap contains a few scripts and styles that are loaded in the customizer. Rootstrap will assume a location of "your-theme/vendor" unless explicitly defined when creating the Rootstrap object. 
 
-For more detailed information on this, read [Loading package resources](https://github.com/skyshab/rootstrap/wiki/Loading-package-resources)
+A custom vendor folder location can be passed in when creating the Rootstrap object. 
 
-## Define Rootstrap config
-
-Rootstrap has default values for devices and their dimensions. However, custom values can also be supplied to configure your site's responsive breakpoints.
-
-To learn more and see examples of configuring Rootstrap see [Configure Rootstrap data](https://github.com/skyshab/rootstrap/wiki/Configure-Rootstrap-data)
-
-## Using the Rootstrap tools in your project
+`
+$custom_vendor_path = get_template_directory_uri() . '/my/custom/vendor/path'
+$rootstrap = new Rootstrap($custom_vendor_path);
+$rootstrap->boot();
+`
 
 Read more about using and configuring Rootstrap's core modules:
 
