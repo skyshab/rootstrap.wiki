@@ -15,6 +15,8 @@ composer require skyshab/rootstrap
 Somewhere in your theme, you will want to instantiate and boot Rootstrap. This needs to happen at "after_setup_theme" at the latest. 
 
 ```
+use Rootstrap\Rootstrap;
+
 $rootstrap = new Rootstrap();
 $rootstrap->boot();
 ```
@@ -23,6 +25,8 @@ Rootstrap contains a few scripts and styles that are loaded in the customizer. R
 A custom vendor folder location can be passed in when creating the Rootstrap object. 
 
 ```
+use Rootstrap\Rootstrap;
+
 $custom_vendor_path = get_template_directory_uri() . '/my/custom/vendor/path'
 $rootstrap = new Rootstrap($custom_vendor_path);
 $rootstrap->boot();
