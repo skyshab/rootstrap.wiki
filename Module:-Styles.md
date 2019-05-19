@@ -65,15 +65,9 @@ $styles->custom_property([
 
 ## Render the styles
 
-When you're ready to render the styles out:
+When you're ready to render the styles out, there's a few different ways you can access the styles. 
 
-```
-echo $styles->get_styleblock( 'my-styleblock-id' );
-
-```
-If you pass in an id, the styles will be wrapped in a `<style></style>` element with the id provided assigned to it. 
-
-To retrieve the styles as a string:
+To simply retrieve the styles as a string:
 
 ```
 $my_styles = $styles->get_styles('my-styles');
@@ -81,20 +75,31 @@ echo $my_styles;
 
 ```
 
+You can also get the styles wrapped in a `<style>` block, ready to be printed in the head. Pass in the id to be used for the styleblock.
+
+```
+echo $styles->get_styleblock( 'my-styleblock-id' );
+
+```
+
 There is also a "get_customize_preview" method for outputting the styles within the context of the customizer preview. The difference here is that the styles are segregated by screen when being output in the head. There are also "placeholders" for each screen added that are used to render customizer control styles in the correct order in the cascade, avoiding specificity issues. 
 
-This method would generally be implemented in the same callback that renders public customizer styles, but using a conditional to determine if we are in the customize preview. 
+```
+echo $styles->get_customize_preview();
+```
+
+This could be implemented in the same callback that renders public customizer styles with a conditional to determine if we are in the customize preview or on the front end of the site.
 
 ```
 if( is_customize_preview() ) {
-    return $styles->get_customize_preview();
+    echo $styles->get_customize_preview();
 }
 else {
-    return $styles->get_styleblock( 'my-customizer-styles' );
+    echo $styles->get_styleblock( 'my-customizer-styles' );
 }
 ```
 
-The above would be the manual way to implement the styles on the site. There is also a function available for registering the theme stylesheet and attaching the generated styles to it. Registering the styles this way allows a cached version of the generated styles to be used on the front end of the site, avoiding recalculating them on every page load. It will also handle loading the correct styles when in customize preview. 
+All of the above methods would be used to manually implement the styles on the site. There is also a function available for registering the theme stylesheet and attaching the generated styles to it. Registering the styles this way allows a cached version of the generated styles to be used on the front end of the site, avoiding recalculating them on every page load. It will also handle loading the correct styles when in customize preview. 
 
 ```
 use Rootstrap\Styles\register as rootstrap_register_styles;
@@ -104,7 +109,7 @@ add_action( 'wp_enqueue_scripts', function() {
 });
 ```
 
-Within the 'rootstrap_register_styles' function is a filter for passing in a Styles object. 
+Within the `Rootstrap\Styles\register` function is a filter for passing in a Styles object. 
 
 A basic example of creating styles and attaching them to the theme styles. 
 
@@ -125,7 +130,7 @@ add_filter( 'rootstrap/styles/public', function( $styles ){
 
 ## Caching
 
-When utilizing the rootstrap_register_styles() function, the generated styles will be cached on the first page load. This cache of generated styles is stored in its own theme_mod. 
+When utilizing the `Rootstrap\Styles\register` function, the generated styles will be cached on the first page load. This cache of generated styles is stored in its own theme_mod. 
 
 When saving any changes in the customizer, this theme_mod value is deleted. 
 
