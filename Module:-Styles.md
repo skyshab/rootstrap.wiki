@@ -14,6 +14,17 @@ $styles = new Styles();
 
 ```
 
+You can also pass in a Screens object instance to define the breakpoints for the styles. This example uses the screens generated from the project's devices. 
+
+```
+use Rootstrap\Styles\Styles;
+use function Rootstrap\Screens\screens;
+
+$styles = new Styles( screens() );
+
+```
+
+
 ## Add styles
 
 ```
