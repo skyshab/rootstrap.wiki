@@ -1,4 +1,4 @@
-Example of binding Rootstrap within a Hybrid\Tools\ServiceProvider class. 
+Example of binding Rootstrap within a service provider. 
 
 ```
 <?php
